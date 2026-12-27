@@ -1,30 +1,28 @@
-"""Kestrel Perp Steady sandbox entrypoint (predicted-perps-week-01).
+"""Kestrel Perp Steady sandbox entrypoint.
 
-Copies PREDICTED.json from the repository root (/bot) to
-/output/PREDICTED.json so make.fun can verify the bind receipt.
-Live trading runs on our own daemon (python/main.py, low-gross trend
-perps, MPPM gamma=10 discipline); this sandbox has no network.
+The live bot runs on our daemon (python/main.py). This sandbox program
+only proves the bind: it copies PREDICTED.json from the repository
+root to the output directory make.fun reads.
 """
-
-from __future__ import annotations
-
 import os
-from pathlib import Path
 import shutil
 import sys
+from pathlib import Path
 
 
 def main() -> int:
-    bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    src = bot_dir / "PREDICTED.json"
-    dst = output_dir / "PREDICTED.json"
+    here = Path(__file__).resolve().parent
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    src = here / "PREDICTED.json"
+    if not src.exists():
+        src = Path("/bot/PREDICTED.json")
     try:
-        shutil.copyfile(src, dst)
+        shutil.copyfile(src, out_dir / "PREDICTED.json")
     except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+        print(f"PREDICTED.json copy failed: {exc}", file=sys.stderr)
         return 1
+    print("PREDICTED.json copied for bind verification")
     return 0
 
 
