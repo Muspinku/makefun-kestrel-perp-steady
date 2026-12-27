@@ -1,8 +1,9 @@
-"""Sandbox entrypoint for predicted-perps-week-01 (program/v1, Python 3.13, stdlib only).
+"""Kestrel Perp Steady sandbox entrypoint (predicted-perps-week-01).
 
-Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-Live trading runs on your own infrastructure using starter/python/main.py or starter/node/bot.mjs;
-this sandbox runs with no network and env_secrets: false.
+Copies PREDICTED.json from the repository root (/bot) to
+/output/PREDICTED.json so make.fun can verify the bind receipt.
+Live trading runs on our own daemon (python/main.py, low-gross trend
+perps, MPPM gamma=10 discipline); this sandbox has no network.
 """
 
 from __future__ import annotations

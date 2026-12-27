@@ -25,7 +25,7 @@ UNIVERSE = {
     "NEAR-PERP.HYPERLIQUID": ("NEARUSD", 0.1),
     "ZEC-PERP.HYPERLIQUID": ("ZECUSD", 0.01),
 }
-MAX_GROSS, MAX_PER, SLICE = 0.30, 0.09, 1500.0
+MAX_GROSS, MAX_PER, SLICE = 0.30, 0.09, 750.0
 
 def log(*a):
     print(datetime.now(timezone.utc).strftime("%FT%TZ"), *a, flush=True)
